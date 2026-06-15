@@ -191,7 +191,7 @@
                     setForm({
                         isEdit: true, vehicleId: v.id, number: v.number, model: v.model,
                         partyType: v.purchasePartyType || 'Customer', dealerName: v.purchaseDealerName || '',
-                        customerName: v.purchaseCustomerName || '', customerMobile: v.purchaseCustomerMobile || '',
+                        customerName: v.purchaseCustomerName || '', customerMobile: v.purchaseCustomerMobile ? String(v.purchaseCustomerMobile) : '',
                         price: v.purchasePrice || '', remarks: v.purchaseRemarks || ''
                     });
                     setTempDocs(v.purchaseDocs || []);
@@ -201,7 +201,7 @@
                         isEdit: true, vehicleId: v.id, vehicleLabel: `${v.number} - ${v.model}`,
                         number: v.number, model: v.model,
                         partyType: v.salePartyType || 'Customer', dealerName: v.saleDealerName || '',
-                        customerName: v.saleCustomerName || '', customerMobile: v.saleCustomerMobile || '',
+                        customerName: v.saleCustomerName || '', customerMobile: v.saleCustomerMobile ? String(v.saleCustomerMobile) : '',
                         price: v.salePrice || '', remarks: v.saleRemarks || ''
                     });
                     setTempDocs(v.saleDocs || []);
@@ -213,7 +213,7 @@
             // --- APP ACTIONS ---
             const submitPurchase = async (e) => {
                 e.preventDefault();
-                if (form.customerMobile && form.customerMobile.length !== 10) return alert("Mobile must be 10 digits");
+                if (form.customerMobile && String(form.customerMobile).length !== 10) return alert("Mobile must be 10 digits");
                 if (form.partyType === 'Dealer' && !form.dealerName) return alert("Please enter Dealer Name");
                 setProcessing(true); setLoadingMsg(tempDocs.length > 0 ? 'Uploading Images & Saving...' : 'Saving Details...');
                 try { 
@@ -226,7 +226,7 @@
 
             const submitSale = async (e) => {
                 e.preventDefault();
-                if (form.customerMobile && form.customerMobile.length !== 10) return alert("Mobile must be 10 digits");
+                if (form.customerMobile && String(form.customerMobile).length !== 10) return alert("Mobile must be 10 digits");
                 if (form.partyType === 'Dealer' && !form.dealerName) return alert("Please enter Dealer Name");
                 setProcessing(true); setLoadingMsg(tempDocs.length > 0 ? 'Uploading Images & Saving...' : 'Saving Details...');
                 try {
